@@ -6,6 +6,7 @@ A collection of reusable clinical skills for structuring, analyzing, and working
 
 | Skill | Description |
 | --- | --- |
+| [Biomarker Discovery](biomarker-discovery/SKILL.md) | Plans biomarker discovery and validation while guarding against leakage. |
 | [Clinical Anonymization](clinical-anonymization/SKILL.md) | Replaces identifying details with consistent placeholders while retaining clinical meaning. |
 | [Clinical Classification](clinical-classification/SKILL.md) | Applies a supplied classification scheme using documented evidence. |
 | [Clinical Data Structuring](clinical-data-structuring/SKILL.md) | Extracts clinical information into structured JSON. |
