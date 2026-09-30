@@ -1,6 +1,6 @@
 # agentic-ai-skills
 
-A collection of reusable clinical skills for structuring, analyzing, and working with clinical text.
+A collection of reusable healthcare and life-sciences skills for clinical data, research, and operational workflows.
 
 ## Skills
 
