@@ -31,18 +31,15 @@ For an unsupported section, write `Not documented.` Do not create recommendation
 
 ## Output
 
-Return the report in this format:
+Return only valid JSON with the top-level keys `patient_summary`, `clinical_findings`, `assessment`, and `plan`, each a string containing that section's documented content. Use the string `"Not documented."` for any unsupported section.
 
-```text
-Patient Summary:
-...
-
-Clinical Findings:
-...
-
-Assessment:
-...
-
-Plan:
-...
+```json
+{
+  "patient_summary": "...",
+  "clinical_findings": "...",
+  "assessment": "...",
+  "plan": "..."
+}
 ```
+
+Do not include explanations, commentary, or text outside the JSON.

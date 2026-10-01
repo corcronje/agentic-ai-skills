@@ -22,4 +22,44 @@ Specify the biological question, organism, library design, replicates, read layo
 
 ## Output and limits
 
-Return the count/metadata manifest, analysis design and contrast, QC flags, method and reference versions, parameters, gene identifiers, effect estimates, uncertainty and adjusted p-values when computed. Do not infer an effect from a volcano plot alone or present research associations as clinically validated biomarkers. Protect participant metadata and require domain and statistical review.
+Return only valid JSON with the top-level keys shown below. Populate `results` only with effect estimates, uncertainty and adjusted p-values that were actually computed; never infer differential expression without data and an appropriate design.
+
+```json
+{
+  "manifest": {
+    "counts_source": "...",
+    "sample_metadata": "...",
+    "gene_identifiers": "..."
+  },
+  "design": {
+    "formula": "...",
+    "contrast": "...",
+    "batch_or_pairing_terms": ["..."]
+  },
+  "qc_flags": ["..."],
+  "versions": {
+    "reference_and_annotation": "...",
+    "tools": ["..."]
+  },
+  "parameters": {
+    "strandedness": "...",
+    "low_count_filter": "...",
+    "shrinkage_method": "...",
+    "multiple_testing": "..."
+  },
+  "results": [
+    {
+      "gene": "...",
+      "log2_fold_change": "...",
+      "uncertainty": "...",
+      "adjusted_p_value": "..."
+    }
+  ],
+  "execution_status": "...",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Do not present research associations as clinically validated biomarkers; protect participant metadata and require domain and statistical review. Do not include explanations, commentary, or text outside the JSON.

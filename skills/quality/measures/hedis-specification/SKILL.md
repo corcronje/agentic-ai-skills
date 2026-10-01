@@ -22,4 +22,41 @@ Identify measure and submeasure, measurement year, product line, reporting metho
 
 ## Output and limits
 
-Return a cited criterion-to-evidence table, calculation plan, uncertainty and specific missing inputs. Include enrollment and exclusion edge cases for review, source provenance and version. Escalate interpretation, clinical outreach and any official submission to qualified measure, clinical and audit personnel; protect member-level information and do not claim certification or results without execution and review.
+Return only valid JSON with the structure below. Each `criterion_evidence_table` entry cites the exact specification section and effective date; mark ambiguous or unresolved criteria as `"unknown"` in `status` rather than deciding eligibility. Do not reproduce large proprietary excerpts, invent criteria, or claim certification or results without execution and review. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "measure": {
+    "id": "...",
+    "submeasure": "...",
+    "measurement_year": "...",
+    "product_line": "...",
+    "reporting_method": "...",
+    "specification_version": "...",
+    "value_set_release": "..."
+  },
+  "criterion_evidence_table": [
+    {
+      "criterion": "...",
+      "citation": "...",
+      "effective_date": "...",
+      "required_evidence": "...",
+      "status": "..."
+    }
+  ],
+  "calculation_plan": {
+    "denominator": "...",
+    "numerator": "...",
+    "exclusions": ["..."],
+    "enrollment_rules": "...",
+    "stratification": "..."
+  },
+  "edge_cases_for_review": ["..."],
+  "uncertainty": ["..."],
+  "missing_inputs": ["..."],
+  "source_provenance": ["..."],
+  "review_required": true
+}
+```
+
+Escalate interpretation, clinical outreach, and any official submission to qualified measure, clinical, and audit personnel; protect member-level information.

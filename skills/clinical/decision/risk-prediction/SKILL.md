@@ -24,7 +24,15 @@ Use this skill only to summarize risk indicators or apply an explicitly supplied
 
 ## Output
 
-```text
-Risk level: [Supported allowed level, or "Unable to determine"]
-Rationale: [Concise explanation grounded in the supplied information and criteria]
+Return only valid JSON with the top-level keys `risk_level`, `rationale`, `evidence`, and `missing_inputs`. Set `risk_level` to a supported allowed level such as `"LOW"`, `"MODERATE"`, or `"HIGH"`, or to `"UNABLE_TO_DETERMINE"` when the rubric is absent or the evidence is insufficient or conflicting. Ground `rationale` in the supplied information and criteria, list the documented risk factors relied on in `evidence`, and use empty arrays when nothing applies.
+
+```json
+{
+  "risk_level": "...",
+  "rationale": "...",
+  "evidence": ["..."],
+  "missing_inputs": ["..."]
+}
 ```
+
+Do not include explanations, commentary, or text outside the JSON.

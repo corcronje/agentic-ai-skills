@@ -29,7 +29,15 @@ Classify the supplied clinical text only according to the categories and criteri
 
 ## Output
 
-```text
-Label: [Allowed label, or "Unable to determine"]
-Rationale: [Brief explanation based on the provided text and criteria]
+Return only valid JSON with the top-level keys `label`, `status`, `rationale`, and `evidence`. Set `status` to `"classified"`, `"unable_to_determine"`, or `"scheme_not_specified"`. Set `label` to an allowed label only when `status` is `"classified"`; otherwise set it to `null`. Keep `rationale` brief and based on the provided text and criteria, and list the supporting input signals in `evidence`, using an empty array when none apply.
+
+```json
+{
+  "label": "...",
+  "status": "classified",
+  "rationale": "...",
+  "evidence": ["..."]
+}
 ```
+
+Do not include explanations, commentary, or text outside the JSON.

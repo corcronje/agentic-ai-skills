@@ -24,20 +24,30 @@ Summarize only the information present in the supplied clinical text. Prefer the
 
 ## Output
 
-When using SOAP, return these sections:
+Return only valid JSON with the top-level keys `format` and `sections`. Set `format` to the requested format name, or `"SOAP"` when none is specified. Each entry in `sections` must contain string values for `heading` and `content`; for SOAP, use the headings `Subjective`, `Objective`, `Assessment`, and `Plan` in that order. Use the string `"Not documented."` as the `content` of an empty section.
 
-```text
-Subjective:
-...
-
-Objective:
-...
-
-Assessment:
-...
-
-Plan:
-...
+```json
+{
+  "format": "SOAP",
+  "sections": [
+    {
+      "heading": "Subjective",
+      "content": "..."
+    },
+    {
+      "heading": "Objective",
+      "content": "..."
+    },
+    {
+      "heading": "Assessment",
+      "content": "..."
+    },
+    {
+      "heading": "Plan",
+      "content": "..."
+    }
+  ]
+}
 ```
 
-Keep the summary concise and do not add commentary outside the requested format.
+Keep the summary concise. Do not include explanations, commentary, or text outside the JSON.

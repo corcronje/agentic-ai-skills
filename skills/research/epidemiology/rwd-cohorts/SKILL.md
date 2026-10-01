@@ -22,4 +22,47 @@ Implement a supplied protocol, not a fictional cohort or implied causal finding.
 
 ## Validate and report
 
-Test synthetic edge cases for enrollment gaps, washout boundaries, early refills, overlapping fills, no fills, event/censor ties and follow-up after observation ends. Report cohort flow, definitions, sample/event counts, diagnostics, estimates with uncertainty and limitations, only when computed. Preserve input and code versions, software, parameters and seeds; use authorized secure storage and obtain statistical, clinical and privacy review before high-stakes interpretation.
+Test synthetic edge cases for enrollment gaps, washout boundaries, early refills, overlapping fills, no fills, event/censor ties and follow-up after observation ends. Then return only valid JSON with the keys shown below; include estimates and diagnostics only when actually computed, set `executed` honestly, and never expose small cells.
+
+```json
+{
+  "cohort_flow": [
+    {
+      "step": "...",
+      "count": 0
+    }
+  ],
+  "definitions": {
+    "index_event": "...",
+    "baseline_window": "...",
+    "washout": "...",
+    "outcomes": ["..."],
+    "censoring": "..."
+  },
+  "diagnostics": ["..."],
+  "estimates": [
+    {
+      "name": "...",
+      "value": null,
+      "uncertainty": "...",
+      "computed": false
+    }
+  ],
+  "edge_case_tests": [
+    {
+      "case": "...",
+      "result": "..."
+    }
+  ],
+  "executed": false,
+  "provenance": {
+    "data_versions": {"...": "..."},
+    "code_versions": {"...": "..."},
+    "software_parameters_seeds": "..."
+  },
+  "limitations": ["..."],
+  "review_required": ["statistical", "clinical", "privacy"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Use authorized secure storage and obtain the listed reviews before high-stakes interpretation.

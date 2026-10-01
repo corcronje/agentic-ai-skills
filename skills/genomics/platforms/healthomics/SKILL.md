@@ -22,4 +22,48 @@ Translate a defined scientific pipeline into a reproducible managed workflow. Do
 
 ## Output and limits
 
-Give the workflow and infrastructure plan, exact input manifest, reproducibility record, estimated cost drivers, validation checks and run status/locations only if observed. Validate any generated CLI/API syntax against current documentation and available tools; no particular MCP server is assumed. Research outputs require scientific review and are not clinical validation.
+Return only valid JSON with the top-level keys shown below. Validate any CLI/API syntax placed in `commands` against current documentation and available tools; no particular MCP server is assumed. Set `run_status` fields only from observed run state — never from submission alone — and use `execution_status` of `"planned"` unless registration or execution was actually observed.
+
+```json
+{
+  "plan": {
+    "scientific_pipeline": "...",
+    "engine": "...",
+    "engine_version": "..."
+  },
+  "input_manifest": [
+    {
+      "input": "...",
+      "location": "...",
+      "version_or_checksum": "..."
+    }
+  ],
+  "provenance": {
+    "workflow_revision": "...",
+    "container_digests": ["..."],
+    "tool_versions": ["..."],
+    "reference_checksums": ["..."],
+    "parameters": {}
+  },
+  "infrastructure": {
+    "region": "...",
+    "storage_locations": ["..."],
+    "iam_and_kms_notes": "...",
+    "registry_access": "..."
+  },
+  "cost_drivers": ["..."],
+  "validation_checks": ["..."],
+  "commands": ["..."],
+  "run_status": {
+    "observed": false,
+    "status": "...",
+    "output_locations": ["..."]
+  },
+  "execution_status": "planned",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Research outputs require scientific review and are not clinical validation. Do not include explanations, commentary, or text outside the JSON.

@@ -22,4 +22,46 @@ Assess data quality against assay-specific acceptance criteria; a FastQC warning
 
 ## Output and limits
 
-Report per-sample/lane metrics, denominators, threshold provenance, warnings, exclusions, reference and tool versions, parameters and next investigation. Provide commands only for supplied inputs and verified tool versions; do not claim a report or QC pass without actual results. Human review is required before consequential use.
+Return only valid JSON with the top-level keys shown below. Populate `qc_findings` metric values only from actual tool results — never claim a report or QC pass without them — and provide `commands` only for supplied inputs and verified tool versions.
+
+```json
+{
+  "inputs": {
+    "assay_and_library": "...",
+    "samples": ["..."],
+    "reference": "...",
+    "intervals": "..."
+  },
+  "qc_findings": [
+    {
+      "sample_or_lane": "...",
+      "stage": "...",
+      "metric": "...",
+      "value": "...",
+      "denominator": "...",
+      "status": "..."
+    }
+  ],
+  "thresholds": [
+    {
+      "metric": "...",
+      "threshold": "...",
+      "provenance": "..."
+    }
+  ],
+  "warnings": ["..."],
+  "exclusions": ["..."],
+  "versions": {
+    "reference": "...",
+    "tools": ["..."]
+  },
+  "parameters": {},
+  "commands": ["..."],
+  "execution_status": "...",
+  "missing_inputs": ["..."],
+  "next_steps": ["..."],
+  "review_required": true
+}
+```
+
+Human review is required before consequential use. Do not include explanations, commentary, or text outside the JSON.

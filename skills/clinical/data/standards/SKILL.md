@@ -22,4 +22,30 @@ Choose terminology and mappings for the intended use without inventing codes or 
 
 ## Output
 
-State the terminology and version, supported mapping or grouping, evidence, and unresolved ambiguity. If reference data or required context is missing, say that the mapping cannot yet be verified.
+Return only valid JSON with the top-level keys `terminology`, `mappings`, `unmapped_concepts`, `ambiguities`, `missing_inputs`, and `status`. Set `status` to `"verified"` or `"cannot_verify"`; use `"cannot_verify"` and list what is needed in `missing_inputs` when reference data or required context is missing. Each entry in `mappings` must contain string values for `source_concept`, `source_system`, `target_code`, `target_system`, `version`, `direction`, and `evidence`. Record concepts that could not be mapped in `unmapped_concepts` and context-dependent or one-to-many cases needing expert review in `ambiguities`; use empty arrays when nothing applies.
+
+```json
+{
+  "terminology": {
+    "system": "...",
+    "version": "..."
+  },
+  "mappings": [
+    {
+      "source_concept": "...",
+      "source_system": "...",
+      "target_code": "...",
+      "target_system": "...",
+      "version": "...",
+      "direction": "...",
+      "evidence": "..."
+    }
+  ],
+  "unmapped_concepts": ["..."],
+  "ambiguities": ["..."],
+  "missing_inputs": ["..."],
+  "status": "verified"
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

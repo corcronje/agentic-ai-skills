@@ -23,4 +23,35 @@ Frame a drug comparison as an observational emulation of a target trial. A desig
 
 ## Output
 
-Provide a target-trial table, cohort timeline, estimand, comparator rationale, covariates, diagnostics, sensitivity analyses and key unidentified assumptions. Prespecify the protocol and preserve code, data versions, software, seeds and audit trail. Restrict identifiable data and small-cell output; involve a clinician, epidemiologist, biostatistician and privacy/regulatory specialists as appropriate.
+Return only valid JSON with the keys shown below. Prespecify the protocol; a design or adjusted association is not a causal or regulatory conclusion.
+
+```json
+{
+  "target_trial_table": [
+    {
+      "protocol_element": "...",
+      "target_trial": "...",
+      "emulation": "...",
+      "data_fields": "..."
+    }
+  ],
+  "cohort_timeline": "...",
+  "estimand": "...",
+  "comparator_rationale": "...",
+  "covariates": ["..."],
+  "diagnostics": ["..."],
+  "sensitivity_analyses": ["..."],
+  "unidentified_assumptions": ["..."],
+  "provenance": {
+    "data_source": "...",
+    "extract_date": "...",
+    "code_list_versions": {"...": "..."},
+    "software_and_seeds": "..."
+  },
+  "missing_inputs": ["..."],
+  "limitations": ["Restrict identifiable data and small-cell output."],
+  "review_required": ["clinician", "epidemiologist", "biostatistician", "privacy/regulatory"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

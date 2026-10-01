@@ -20,4 +20,36 @@ Identify the target and biological rationale, desired modulation, chemical serie
 
 ## Output and limits
 
-Provide a prioritized strategy, evidence and counterevidence, versioned structures and computational settings, validation design, expert review and explicit go/no-go uncertainties. If structures, controls or experimental data are missing, specify them instead of inventing outputs or promising potency, safety or clinical success. Biologics and targeted-degrader ternary design require specialized workflows outside this skill.
+Return only valid JSON with the keys shown below. If structures, controls, or experimental data are missing, list them in `missing_inputs` instead of inventing outputs or promising potency, safety, or clinical success.
+
+```json
+{
+  "recommended_strategy": [
+    {
+      "priority": 1,
+      "action": "...",
+      "method": "...",
+      "rationale": "..."
+    }
+  ],
+  "evidence": ["..."],
+  "counterevidence": ["..."],
+  "inputs": {
+    "structures": [
+      {
+        "accession_or_file": "...",
+        "version": "..."
+      }
+    ],
+    "computational_settings": {"...": "..."}
+  },
+  "validation_design": "...",
+  "go_no_go_uncertainties": ["..."],
+  "missing_inputs": ["..."],
+  "assumptions": ["..."],
+  "limitations": ["Scores and poses are hypotheses; biologics and targeted-degrader ternary design require specialized workflows outside this skill."],
+  "review_required": ["structural chemist", "assay specialist"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

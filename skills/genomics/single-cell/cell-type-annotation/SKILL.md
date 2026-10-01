@@ -22,4 +22,36 @@ Assign cell identities to preprocessed single-cell data using evidence appropria
 
 ## Output
 
-Describe the method and reference version, required input representation, assigned labels and uncertainty, marker support, and unresolved limitations. If code is requested, adapt it to the supplied data and installed tool versions; do not assume unavailable inputs or execute downloads without approval.
+Return only valid JSON with the top-level keys shown below. Include entries in `assigned_labels` only for annotations actually derived from the supplied data; use `"Unknown"` for unresolved cells rather than forcing a subtype. If code is requested, adapt it to the supplied data and installed tool versions in `code_notes`; do not assume unavailable inputs or execute downloads without approval.
+
+```json
+{
+  "method": {
+    "approach": "...",
+    "reference": "...",
+    "reference_version": "..."
+  },
+  "input_requirements": {
+    "representation": "...",
+    "gene_identifiers": "...",
+    "normalization": "..."
+  },
+  "assigned_labels": [
+    {
+      "cluster_or_cell_group": "...",
+      "label": "...",
+      "uncertainty": "...",
+      "marker_support": ["..."]
+    }
+  ],
+  "disagreements_flagged": ["..."],
+  "unresolved": ["..."],
+  "limitations": ["..."],
+  "code_notes": "...",
+  "missing_inputs": ["..."],
+  "execution_status": "...",
+  "review_required": true
+}
+```
+
+Annotations are research interpretations requiring human review, not confirmed diagnoses. Do not include explanations, commentary, or text outside the JSON.

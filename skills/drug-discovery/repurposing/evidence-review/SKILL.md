@@ -24,4 +24,40 @@ Rank candidates transparently by evidence strength, mechanistic direction, expos
 
 ## Output and limits
 
-Return a sourced, versioned evidence table, candidate rationale, uncertainty, proposed validation and review needs; distinguish observed results from plans. Protect patient-level data and do not recommend treatment, dosing, trial advancement or regulatory approval on these hypotheses.
+Return only valid JSON with the keys shown below. Distinguish observed results from plans, show negative evidence, and never convert missing data into a favorable score or fabricate sources.
+
+```json
+{
+  "evidence_table": [
+    {
+      "drug": "...",
+      "target_or_signature": "...",
+      "claim": "...",
+      "evidence_type": "...",
+      "direction": "...",
+      "source": "...",
+      "source_version": "...",
+      "retrieval_date": "...",
+      "independence_notes": "...",
+      "quality_concerns": ["..."]
+    }
+  ],
+  "candidates": [
+    {
+      "drug": "...",
+      "indication_hypothesis": "...",
+      "rationale": "...",
+      "exposure_feasibility": "...",
+      "safety_concerns": ["..."],
+      "critical_unknowns": ["..."],
+      "negative_evidence": ["..."]
+    }
+  ],
+  "proposed_validation": ["..."],
+  "missing_inputs": ["..."],
+  "limitations": ["Candidates are research hypotheses, not treatment, dosing, trial-advancement, or regulatory recommendations."],
+  "review_required": ["clinical", "regulatory", "legal"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Protect patient-level data; qualified experts must review before any clinical, trial, or regulatory decision.

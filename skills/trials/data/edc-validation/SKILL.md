@@ -22,4 +22,49 @@ Design study-specific checks that identify records for data-management review, n
 
 ## Output and limits
 
-Provide a check catalog and reproducible code or pseudocode matched to the supplied schema, plus a findings table with pseudonymous record key, rule/version, observed value, expected condition, source, severity, and review status. Record input cut, tool versions, counts, skipped checks and reasons; test boundary dates, missing data, unit mismatch and empty results. Propose queries for authorized human review, never claim validation ran or a submission is compliant without actual evidence.
+Test boundary dates, missing data, unit mismatch and empty results before reporting. Return only valid JSON with the top-level keys `check_catalog`, `findings`, `run_metadata`, `proposed_queries`, and `limitations`. Each `check_catalog` entry must contain string values for `check_id`, `description`, `population`, `severity`, and `logic` (reproducible code or pseudocode matched to the supplied schema). Each `findings` entry must contain string values for `record_key` (pseudonymous), `check_id`, `rule_version`, `observed_value`, `expected_condition`, `source`, `severity`, and `review_status`. Record the input cut, tool versions, counts, and skipped checks with reasons in `run_metadata`; set `run_metadata.executed` to `false` unless the checks actually ran, and never report a finding, execution, or submission readiness without actual evidence. Use `proposed_queries` for items needing authorized human review and empty arrays when nothing applies.
+
+```json
+{
+  "check_catalog": [
+    {
+      "check_id": "...",
+      "description": "...",
+      "population": "...",
+      "severity": "...",
+      "logic": "..."
+    }
+  ],
+  "findings": [
+    {
+      "record_key": "...",
+      "check_id": "...",
+      "rule_version": "...",
+      "observed_value": "...",
+      "expected_condition": "...",
+      "source": "...",
+      "severity": "...",
+      "review_status": "..."
+    }
+  ],
+  "run_metadata": {
+    "executed": false,
+    "input_cut": "...",
+    "tool_versions": ["..."],
+    "counts": {
+      "records_checked": 0,
+      "findings": 0
+    },
+    "skipped_checks": [
+      {
+        "check_id": "...",
+        "reason": "..."
+      }
+    ]
+  },
+  "proposed_queries": ["..."],
+  "limitations": ["..."]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

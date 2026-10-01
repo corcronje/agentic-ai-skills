@@ -19,4 +19,37 @@ Identify structure accession and release or supplied file hash, experimental met
 
 ## Output and limits
 
-Return selections and mappings, versioned inputs and methods, measured values and units if actually calculated, missing data, visual QC and caveats. Structural observations and predicted pockets are hypotheses, not proof of binding or druggability; request domain-expert review before consequential use.
+Return only valid JSON with the keys shown below. Report measured values and units only if actually calculated; record missing data instead of guessing.
+
+```json
+{
+  "provenance": {
+    "accession_or_file": "...",
+    "release_or_hash": "...",
+    "method": "...",
+    "model_number": null,
+    "assembly": "...",
+    "chains": ["..."]
+  },
+  "selections_and_mappings": ["..."],
+  "methods": {
+    "software_versions": {"...": "..."},
+    "parameters": {"...": "..."}
+  },
+  "measurements": [
+    {
+      "name": "...",
+      "value": null,
+      "units": "...",
+      "selection": "...",
+      "computed": false
+    }
+  ],
+  "missing_data": ["..."],
+  "visual_qc": ["..."],
+  "caveats": ["Structural observations and predicted pockets are hypotheses, not proof of binding or druggability."],
+  "review_required": true
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Request domain-expert review before consequential use.

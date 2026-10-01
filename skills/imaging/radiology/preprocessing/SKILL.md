@@ -19,4 +19,45 @@ Identify modality, contrast, anatomy, downstream measurement, input and label vo
 
 ## Output and limits
 
-Return the selected steps, versioned settings, transforms, reference space, interpolation and QC findings, plus unprocessed or failed cases. If commands are requested, check installed tool help and actual input paths before presenting version-specific syntax; mark examples as unexecuted unless run. Expert review is required for downstream clinical use; preprocessing does not establish diagnostic suitability.
+Return only valid JSON with the top-level keys shown below. If commands are requested, check installed tool help and actual input paths before presenting version-specific syntax in `commands`, and keep `executed` false unless a command was actually run; report `qc_findings` only from inspected results.
+
+```json
+{
+  "selected_steps": [
+    {
+      "step": "...",
+      "tool": "...",
+      "version": "...",
+      "parameters": {}
+    }
+  ],
+  "transforms": [
+    {
+      "moving": "...",
+      "fixed": "...",
+      "type": "...",
+      "direction": "...",
+      "file": "..."
+    }
+  ],
+  "reference_space": "...",
+  "interpolation": {
+    "continuous_images": "...",
+    "masks_and_labels": "..."
+  },
+  "qc_findings": ["..."],
+  "failed_or_unprocessed_cases": ["..."],
+  "commands": [
+    {
+      "command": "...",
+      "executed": false
+    }
+  ],
+  "execution_status": "...",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Expert review is required for downstream clinical use; preprocessing does not establish diagnostic suitability. Do not include explanations, commentary, or text outside the JSON.

@@ -22,4 +22,39 @@ Provide an evidence-based draft for qualified review, not a diagnosis or treatme
 
 ## Output and limits
 
-List evidence and source versions, applicable and excluded criteria, provisional conclusion or unresolved status, conflicts, gaps and next review steps. A VUS is not a basis for clinical management. Independent expert laboratory and clinical review is required for clinical use; do not imply an annotation, database lookup, validation or patient-specific conclusion occurred unless verified.
+Return only valid JSON with the top-level keys shown below. Record a `provisional_classification` only when the combined evidence supports it under the stated framework; otherwise mark it `"unresolved"` and list what is missing — never invent a classification. Do not imply an annotation, database lookup, validation or patient-specific conclusion occurred unless verified in `verification_status`.
+
+```json
+{
+  "variant_context": {
+    "assembly": "...",
+    "variant": "...",
+    "transcript_and_hgvs": "...",
+    "framework": "...",
+    "evidence_review_date": "..."
+  },
+  "evidence": [
+    {
+      "criterion": "...",
+      "strength": "...",
+      "status": "applied",
+      "sources_and_versions": ["..."],
+      "rationale": "..."
+    }
+  ],
+  "excluded_criteria": [
+    {
+      "criterion": "...",
+      "reason": "..."
+    }
+  ],
+  "provisional_classification": "...",
+  "conflicts": ["..."],
+  "gaps": ["..."],
+  "next_steps": ["..."],
+  "verification_status": "...",
+  "review_required": true
+}
+```
+
+A VUS is not a basis for clinical management; independent expert laboratory and clinical review is required for clinical use. Do not include explanations, commentary, or text outside the JSON.

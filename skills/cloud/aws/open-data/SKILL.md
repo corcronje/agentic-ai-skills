@@ -21,4 +21,29 @@ Find datasets appropriate to the requested organism, assay, population, format, 
 
 ## Output and limits
 
-Return a concise list with linked dataset name, description, maintainer, license/terms link, verified access mode and region, release/date and caveats. Quote license text only when actually verified and distinguish unknowns from open access. Never claim a search, preview, permission check or transfer occurred without evidence; consult the data steward for ambiguous terms.
+Return only valid JSON with the keys shown below. Mark absent or unverified fields as `"unknown"` rather than guessing; quote license text only when actually verified, and distinguish unknowns from open access.
+
+```json
+{
+  "datasets": [
+    {
+      "name": "...",
+      "registry_url": "...",
+      "description": "...",
+      "maintainer": "...",
+      "license_terms_url": "...",
+      "access_mode": "...",
+      "region": "...",
+      "release_or_update_date": "...",
+      "index_retrieval_date": "...",
+      "caveats": ["..."]
+    }
+  ],
+  "unknowns": ["..."],
+  "verified_actions": ["..."],
+  "limitations": ["..."],
+  "next_steps": ["..."]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Never claim a search, preview, permission check, or transfer occurred without evidence in `verified_actions`; consult the data steward for ambiguous terms.

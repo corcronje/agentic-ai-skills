@@ -21,4 +21,33 @@ Determine what information is needed to evaluate payer order and secondary payme
 
 ## Output
 
-Provide the supported payer order, cited plan or program rule and effective date, payment calculation only when inputs and method are known, missing evidence, and next review steps. Refer uncertain or consequential cases to the payer or qualified benefits staff.
+Return only valid JSON with the structure below. State `payer_order` only when a governing rule supports it; otherwise set `determination_status` to `"pending"`. Set `payment_calculation` to `null` unless the plan method, remittance, and all inputs are known — never substitute a generic payment formula. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "determination_status": "...",
+  "payer_order": [
+    {
+      "position": "...",
+      "plan": "...",
+      "basis": "..."
+    }
+  ],
+  "governing_rule": {
+    "citation": "...",
+    "effective_date": "..."
+  },
+  "payment_calculation": {
+    "method": "...",
+    "allowed_amount": "...",
+    "prior_payments": "...",
+    "secondary_payment": "...",
+    "member_responsibility": "..."
+  },
+  "missing_evidence": ["..."],
+  "next_steps": ["..."],
+  "review_required": true
+}
+```
+
+Refer uncertain or consequential cases to the payer or qualified benefits staff.

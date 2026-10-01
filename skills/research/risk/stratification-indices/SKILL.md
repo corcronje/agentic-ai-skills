@@ -21,4 +21,31 @@ Select an index for the intended outcome and setting; a comorbidity score is not
 
 ## Output
 
-Provide the proposed index and rationale, exact version, inputs and score if supportable, missingness, intended population and limits. For implementation preserve data/code versions, mapping and calculation provenance, and test known cases against the authoritative specification. Protect identifiable and small-cell data; involve clinical, statistical and privacy experts, and payment specialists for reimbursement uses.
+Return only valid JSON with the keys shown below. Set `score` to `null` when a total would require assumptions, and never convert a score into a probability without an applicable validated model.
+
+```json
+{
+  "proposed_index": "...",
+  "rationale": "...",
+  "exact_version": "...",
+  "inputs": [
+    {
+      "component": "...",
+      "documented_evidence": "...",
+      "points": null
+    }
+  ],
+  "score": null,
+  "score_supportable": false,
+  "missingness": ["..."],
+  "intended_population": "...",
+  "provenance": {
+    "code_system_release": "...",
+    "data_and_code_versions": {"...": "..."}
+  },
+  "limitations": ["A comorbidity score is not an individual probability, clinical decision, or payment adjustment."],
+  "review_required": ["clinical", "statistical", "privacy"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Protect identifiable and small-cell data; involve payment specialists for reimbursement uses and test known cases against the authoritative specification before implementation.

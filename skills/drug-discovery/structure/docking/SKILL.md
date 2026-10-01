@@ -21,4 +21,42 @@ Choose protonation and tautomer states for receptor and ligands in the relevant 
 
 ## Output and limits
 
-Report preparation decisions, site coordinates, versioned parameters, validation results or missing controls, poses, scores, failures and limitations. A structural chemist should review candidates and arrange orthogonal binding and functional experiments. Do not invent results or equate docking scores with clinical efficacy.
+Return only valid JSON with the keys shown below. Report only computed values, include failures and missing controls explicitly, and never invent results or equate docking scores with measured affinity or clinical efficacy.
+
+```json
+{
+  "preparation_decisions": ["..."],
+  "site": {
+    "definition_basis": "...",
+    "center": [0.0, 0.0, 0.0],
+    "box_dimensions": [0.0, 0.0, 0.0]
+  },
+  "parameters": {
+    "software_versions": {"...": "..."},
+    "receptor_hash": "...",
+    "ligand_library_hash": "...",
+    "scoring_function": "...",
+    "seed": 0,
+    "search_effort": "..."
+  },
+  "validation": {
+    "pose_recovery_rmsd": null,
+    "enrichment": null,
+    "missing_controls": ["..."]
+  },
+  "results": [
+    {
+      "compound_id": "...",
+      "best_score": null,
+      "pose_notes": "...",
+      "flags": ["..."]
+    }
+  ],
+  "failures": ["..."],
+  "limitations": ["Scores are approximate, setup-dependent ranking signals, not measured affinities."],
+  "review_required": ["structural chemist"],
+  "next_steps": ["orthogonal binding and functional experiments"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

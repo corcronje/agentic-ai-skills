@@ -22,4 +22,42 @@ Build only the requested stages against supplied inputs. Do not present example 
 
 ## Validation and output
 
-Supply a reproducible plan or code with explicit input schemas and failure checks; test small synthetic fixtures covering sample misalignment, missing or duplicated IDs, confounded batches and relevant edge cases before real use. For analysis outputs report execution status, parameters, diagnostics, missingness and limitations; no fabricated results. Review method and downstream claims with a statistician and domain expert.
+Supply a reproducible plan or code with explicit input schemas and failure checks; test small synthetic fixtures covering sample misalignment, missing or duplicated IDs, confounded batches and relevant edge cases before real use. Then return only valid JSON with the top-level keys shown below. Report `diagnostics` and `results` fields only for stages actually executed — no fabricated results.
+
+```json
+{
+  "plan": {
+    "requested_stages": ["..."],
+    "approach": "..."
+  },
+  "input_contract": {
+    "assay_matrices": ["..."],
+    "sample_metadata": "...",
+    "identifier_namespaces": ["..."],
+    "validation_checks": ["..."]
+  },
+  "stages": [
+    {
+      "stage": "...",
+      "method": "...",
+      "parameters": {},
+      "status": "planned"
+    }
+  ],
+  "provenance": {
+    "input_checksums": ["..."],
+    "annotation_releases": ["..."],
+    "package_versions": ["..."],
+    "seed": "...",
+    "code_revision": "..."
+  },
+  "diagnostics": ["..."],
+  "missingness": "...",
+  "mapping_and_exclusions_audit": ["..."],
+  "execution_status": "...",
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Review method and downstream claims with a statistician and domain expert. Do not include explanations, commentary, or text outside the JSON.

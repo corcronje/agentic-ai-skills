@@ -23,4 +23,37 @@ Identify the decision and weakest evidentiary link before proposing an experimen
 
 ## Output
 
-Summarize current evidence and stage, next decision and falsifiable gate, proposed study and comparator, endpoint, major confounders, missing inputs and stop/reassess criteria. Seek relevant clinical, laboratory, statistical, ethics, privacy and regulatory review before resource commitment or human application.
+Return only valid JSON with the keys shown below. Do not invent evidence or report a planned study as completed; a suggested gate is a planning tool, not trial authorization or a regulatory determination.
+
+```json
+{
+  "current_evidence": [
+    {
+      "claim": "...",
+      "source": "...",
+      "species_or_population": "...",
+      "version_or_date": "...",
+      "replication_status": "..."
+    }
+  ],
+  "stage": "...",
+  "next_decision": "...",
+  "falsifiable_gate": {
+    "claim": "...",
+    "supporting_result": "...",
+    "challenging_result": "..."
+  },
+  "proposed_study": {
+    "design": "...",
+    "comparator": "...",
+    "endpoint": "..."
+  },
+  "major_confounders": ["..."],
+  "missing_inputs": ["..."],
+  "stop_or_reassess_criteria": ["..."],
+  "limitations": ["..."],
+  "review_required": ["clinical", "laboratory", "statistical", "ethics", "privacy", "regulatory"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Seek the listed reviews before resource commitment or human application.

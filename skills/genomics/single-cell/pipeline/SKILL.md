@@ -21,4 +21,43 @@ Define species, tissue, assay, sample/donor and condition, count-matrix format, 
 
 ## Output and limits
 
-Report retained/excluded cells by sample, filtering criteria, matrix layers, reference and software versions, integration decisions, random seeds, graph and clustering settings, and diagnostic plots or result paths only if generated. Assess sensitivity to filters and parameters, protect participant-linked data, and seek scientific review; clusters and UMAP distances do not establish cell identity, lineage or causation.
+Return only valid JSON with the top-level keys shown below. List `artifacts` (plots or result paths) only if actually generated, and report cell counts and diagnostics only from computed results.
+
+```json
+{
+  "qc_summary": [
+    {
+      "sample": "...",
+      "cells_retained": "...",
+      "cells_excluded": "...",
+      "exclusion_reasons": ["..."]
+    }
+  ],
+  "filtering_criteria": {},
+  "matrix_layers": ["..."],
+  "versions": {
+    "reference_and_annotation": "...",
+    "software": ["..."]
+  },
+  "integration": {
+    "performed": false,
+    "method": "...",
+    "justification": "...",
+    "covariates": ["..."]
+  },
+  "random_seeds": ["..."],
+  "graph_and_clustering": {
+    "feature_set": "...",
+    "pca_dimensions": "...",
+    "neighbors": "...",
+    "resolution": "..."
+  },
+  "artifacts": ["..."],
+  "sensitivity_checks": ["..."],
+  "execution_status": "...",
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Protect participant-linked data and seek scientific review; clusters and UMAP distances do not establish cell identity, lineage or causation. Do not include explanations, commentary, or text outside the JSON.

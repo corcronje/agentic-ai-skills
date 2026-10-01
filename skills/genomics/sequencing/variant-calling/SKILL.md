@@ -21,4 +21,42 @@ Define whether the goal is germline or tumor somatic calling, WGS or capture, sa
 
 ## Output and limits
 
-Provide a reproducible plan or version-checked commands, VCF/gVCF and index expectations, filters, resources, coverage gaps and validation/QC criteria. Compare results with appropriate truth sets and orthogonal methods where required. Protect genomic identifiers, seek expert review, and never claim calls were generated or verified unless actually observed.
+Return only valid JSON with the top-level keys shown below. Provide `commands` only when version-checked against the installed tools, and set `execution_status` to `"planned"` unless calling was actually run and observed — never claim calls were generated or verified otherwise.
+
+```json
+{
+  "plan": {
+    "analysis_type": "...",
+    "assay": "...",
+    "cohort": "...",
+    "caller": "..."
+  },
+  "commands": ["..."],
+  "expected_outputs": {
+    "vcf_or_gvcf": "...",
+    "indexes": ["..."]
+  },
+  "filters": [
+    {
+      "name": "...",
+      "type": "...",
+      "thresholds": "...",
+      "rationale": "..."
+    }
+  ],
+  "resources": {
+    "reference": "...",
+    "known_sites": ["..."],
+    "intervals": "...",
+    "tool_versions": ["..."]
+  },
+  "coverage_gaps": ["..."],
+  "validation_criteria": ["..."],
+  "execution_status": "planned",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Compare results with appropriate truth sets and orthogonal methods where required, protect genomic identifiers, and seek expert review. Do not include explanations, commentary, or text outside the JSON.

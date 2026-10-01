@@ -29,4 +29,43 @@ Choose a design for a defined biological or predictive question, not a method fr
 
 Map features with versioned species-appropriate identifiers and retain ambiguous mappings. Use a measured, eligible feature universe for over-representation analysis; use a justified signed ranking for ranked enrichment. For integrated factors or multi-layer evidence, distinguish integrated from single-layer enrichment, report gene-set database version, mapping coverage and multiplicity correction.
 
-Output the selected strategy and rationale, sample overlap, preprocessing and batch assumptions, missing-data and validation plans, baselines, enrichment limits and unresolved questions. Record software versions, parameters, seeds and data provenance; involve assay, statistical and clinical specialists before high-stakes use.
+Output only valid JSON with the top-level keys shown below. This skill selects a strategy; it does not execute it — record fusion, enrichment or validation outcomes only if actually computed, otherwise leave them in `open_questions`.
+
+```json
+{
+  "strategy": {
+    "fusion_approach": "...",
+    "methods": ["..."],
+    "rationale": "..."
+  },
+  "sample_overlap": {
+    "matched_samples": "...",
+    "per_view_missingness": "...",
+    "missingness_mechanism_notes": "..."
+  },
+  "preprocessing_and_batch_assumptions": ["..."],
+  "missing_data_plan": "...",
+  "validation_plan": {
+    "scheme": "...",
+    "single_layer_baselines": ["..."],
+    "leakage_controls": ["..."]
+  },
+  "enrichment_plan": {
+    "feature_universe": "...",
+    "gene_set_database_version": "...",
+    "mapping_coverage": "...",
+    "limits": ["..."]
+  },
+  "provenance": {
+    "software_versions": ["..."],
+    "parameters": {},
+    "seeds": ["..."],
+    "data_versions": ["..."]
+  },
+  "open_questions": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Involve assay, statistical and clinical specialists before high-stakes use. Do not include explanations, commentary, or text outside the JSON.

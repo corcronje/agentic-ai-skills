@@ -26,4 +26,19 @@ Check for overlooked identifiers, inconsistent placeholders, and accidental chan
 
 ## Output
 
-Return only the anonymized text. Do not add explanations, metadata, or a claim that the text is fully anonymous.
+Return only valid JSON with the top-level keys `anonymized_text`, `placeholders_used`, and `residual_risk_notes`. Set `anonymized_text` to the full anonymized text. List each distinct placeholder in `placeholders_used` with string values for `placeholder` and `type`. Use `residual_risk_notes` for remaining re-identification concerns, such as rare occupations or unique event combinations; use empty arrays when nothing applies. Do not include original identifier values anywhere in the output, and do not include a claim that the text is fully anonymous.
+
+```json
+{
+  "anonymized_text": "...",
+  "placeholders_used": [
+    {
+      "placeholder": "[PATIENT_1]",
+      "type": "PATIENT"
+    }
+  ],
+  "residual_risk_notes": ["..."]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

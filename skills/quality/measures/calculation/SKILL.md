@@ -21,4 +21,44 @@ Obtain measure and submeasure ID, measurement year, reporting method, governing 
 
 ## Verify and report
 
-Test boundary ages and dates, multiple and nested enrollment spans, gaps at both ends, duplicate events, exclusions, missing sources, reversals, zero denominators and patients in several strata. Reconcile intermediate counts against reviewed fixtures and published examples when available. Output numerator, denominator, exclusions, rate, source coverage, logic/version, run settings and limitations; do not claim the computation ran or is NCQA-certified without evidence and qualified review.
+Test boundary ages and dates, multiple and nested enrollment spans, gaps at both ends, duplicate events, exclusions, missing sources, reversals, zero denominators and patients in several strata. Reconcile intermediate counts against reviewed fixtures and published examples when available.
+
+Return only valid JSON with the structure below. Report `rate` only when the computation ran with complete inputs; a zero denominator yields `null`, not zero, and an incomplete calculation is labeled in `status` rather than filled with defaults. Never claim the computation ran or is NCQA-certified without evidence and qualified review. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "measure": {
+    "id": "...",
+    "submeasure": "...",
+    "measurement_year": "...",
+    "reporting_method": "...",
+    "specification_version": "...",
+    "value_set_release": "..."
+  },
+  "status": "...",
+  "results": [
+    {
+      "stratum": "...",
+      "initial_population": "...",
+      "denominator": "...",
+      "numerator": "...",
+      "exclusions": "...",
+      "rate": null
+    }
+  ],
+  "care_gaps_provisional": [
+    {
+      "member_id": "...",
+      "gap": "...",
+      "reason": "..."
+    }
+  ],
+  "source_coverage": "...",
+  "run_settings": "...",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Care gaps remain provisional and member identifiers stay pseudonymous; qualified review is required before any reporting use.

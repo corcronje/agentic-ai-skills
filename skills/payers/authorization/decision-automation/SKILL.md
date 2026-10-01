@@ -21,4 +21,34 @@ Identify payer, benefit, jurisdiction, request and service date, transaction dir
 
 ## Output and limits
 
-Provide architecture, inputs, mappings, rule trace, test plan, failure paths and outstanding policy or clinical review. State what was actually executed and its limitations; no fabricated decisions, regulatory compliance claims or patient data in logs.
+Return only valid JSON with the structure below. Describe only what was actually designed or executed; `executed` must state what truly ran, and `rule_trace` entries evaluate each criterion as `"supported"`, `"not supported"`, or `"unknown"`. Never fabricate decisions, claim regulatory compliance, or place patient data in the output. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "architecture": "...",
+  "inputs": [
+    {
+      "source": "...",
+      "format": "...",
+      "version": "..."
+    }
+  ],
+  "mappings": ["..."],
+  "rule_trace": [
+    {
+      "criterion": "...",
+      "policy_version": "...",
+      "status": "...",
+      "evidence": "..."
+    }
+  ],
+  "test_plan": ["..."],
+  "failure_paths": ["..."],
+  "executed": "...",
+  "outstanding_reviews": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Adverse determinations are never automated; unknown or out-of-scope cases route to qualified human review.

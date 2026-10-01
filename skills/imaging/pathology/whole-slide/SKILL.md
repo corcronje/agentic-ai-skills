@@ -21,4 +21,48 @@ Identify the question and output (tiles, embeddings, segmentation or slide predi
 
 ## Output and limits
 
-Return input and version manifest, scale and coordinate conventions, QC overlays or their status, counts, model/aggregation settings and patient-level evaluation if actually performed. A pathologist should review tissue selection and relevant outputs. Research predictions are not diagnostic findings; do not claim an analysis was run without evidence.
+Return only valid JSON with the top-level keys shown below. Include `patient_level_evaluation` only if actually performed, and never claim an analysis was run without evidence — set `execution_status` from observed results only.
+
+```json
+{
+  "input_manifest": {
+    "slides": ["..."],
+    "annotations": "...",
+    "reader_and_versions": ["..."]
+  },
+  "conventions": {
+    "target_mpp": "...",
+    "pyramid_level_policy": "...",
+    "coordinate_origin": "...",
+    "tile_size_and_stride": "..."
+  },
+  "qc": {
+    "tissue_mask_review": "...",
+    "overlays_generated": false,
+    "artifacts_noted": ["..."]
+  },
+  "counts": {
+    "tiles_accepted": "...",
+    "tiles_rejected": "...",
+    "failed_reads": "..."
+  },
+  "model_settings": {
+    "checkpoint_and_license": "...",
+    "weights_hash": "...",
+    "preprocessing": "...",
+    "aggregation": "...",
+    "seeds": ["..."]
+  },
+  "patient_level_evaluation": {
+    "performed": false,
+    "split_policy": "...",
+    "metrics": {}
+  },
+  "execution_status": "...",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+A pathologist should review tissue selection and relevant outputs; research predictions are not diagnostic findings. Do not include explanations, commentary, or text outside the JSON.

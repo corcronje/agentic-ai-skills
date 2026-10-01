@@ -21,4 +21,37 @@ Trajectory methods infer hypotheses from sampled states; arrows and pseudotime d
 
 ## Output and limits
 
-Provide method rationale, prerequisites, assumptions, inferred paths or probabilities only if computed, uncertainty, sensitivity checks and validation needs. Do not present model-estimated fate probabilities as measured clinical outcomes. Use version-specific documentation for code and request scientific review before drawing biological conclusions.
+Return only valid JSON with the top-level keys shown below. Populate `inferred_results` only if trajectories, pseudotime or fate probabilities were actually computed; otherwise leave it empty and set `execution_status` accordingly. Do not present model-estimated fate probabilities as measured clinical outcomes.
+
+```json
+{
+  "method_rationale": {
+    "method": "...",
+    "why_suitable": "..."
+  },
+  "prerequisites": ["..."],
+  "assumptions": ["..."],
+  "inferred_results": [
+    {
+      "type": "...",
+      "description": "...",
+      "root_or_terminal_states": ["..."],
+      "uncertainty": "..."
+    }
+  ],
+  "sensitivity_checks": ["..."],
+  "validation_needs": ["..."],
+  "provenance": {
+    "input_versions": "...",
+    "tool_versions": ["..."],
+    "seeds": ["..."],
+    "parameters": {}
+  },
+  "execution_status": "...",
+  "missing_inputs": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Use version-specific documentation for code and request scientific review before drawing biological conclusions. Do not include explanations, commentary, or text outside the JSON.

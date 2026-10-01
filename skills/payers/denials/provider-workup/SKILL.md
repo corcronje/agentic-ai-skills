@@ -21,4 +21,29 @@ Assess a denial using the payer's stated reason, the claim record, and the appli
 
 ## Output
 
-Give the reason, supported assessment, deadline if verified, missing evidence, and an actionable review checklist. If requested, draft an appeal that addresses each reason with referenced evidence and placeholders for unknown details; label it for review, not submission.
+Return only valid JSON with the structure below. Set `deadline_if_verified` to the confirmed appeal deadline for this payer and notice, or `"unknown"` — never a generic time limit. When an appeal draft is requested, put the full letter text in `appeal_letter_draft`, addressing each denial reason with referenced evidence and placeholders for unknown details; otherwise set it to `null`. The draft is for review, not submission. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "denial_reasons": [
+    {
+      "reason": "...",
+      "codes": ["..."],
+      "assessment": "...",
+      "evidence": "..."
+    }
+  ],
+  "governing_policy": {
+    "citation": "...",
+    "version": "..."
+  },
+  "deadline_if_verified": "...",
+  "missing_evidence": ["..."],
+  "review_checklist": ["..."],
+  "appeal_letter_draft": "...",
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+No coverage or fraud determination is made; authorized human review is required before any claim or appeal submission.

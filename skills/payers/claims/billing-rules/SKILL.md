@@ -21,4 +21,24 @@ Evaluate the documented billing question against the applicable payer rules, jur
 
 ## Output
 
-Summarize the issue, supporting facts, verified rule and effective date, uncertainty, and any documents needed for review. Do not claim a claim is payable or denied when the applicable policy or documentation is unavailable.
+Return only valid JSON with the structure below. Set `assessment` to `"unknown"` and never state a claim is payable or denied when the applicable policy or documentation is unavailable. `governing_rule` must reflect the verified rule and its effective date for the date of service. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "issue_summary": "...",
+  "supporting_facts": ["..."],
+  "governing_rule": {
+    "rule": "...",
+    "citation": "...",
+    "version": "...",
+    "effective_date": "..."
+  },
+  "assessment": "...",
+  "uncertainty": ["..."],
+  "documents_needed": ["..."],
+  "next_steps": ["..."],
+  "review_required": true
+}
+```
+
+No fraud or intent determination is made; refer consequential questions to qualified billing and compliance specialists.

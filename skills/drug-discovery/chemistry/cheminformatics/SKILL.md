@@ -21,4 +21,37 @@ Use the supplied structures and study objective to design a reproducible small-m
 
 ## Output
 
-Provide the workflow, versioned parameters, retained and rejected record counts, results linked to input identifiers, and limitations. If code is requested, check the installed library API and surface invalid molecules and processing errors explicitly.
+Return only valid JSON with the keys shown below. Link every result to its input identifier, surface invalid molecules and processing errors explicitly, and use empty arrays where nothing applies.
+
+```json
+{
+  "workflow": ["..."],
+  "parameters": {
+    "tool_versions": {"...": "..."},
+    "standardization_policy": "...",
+    "fingerprint_settings": {"...": "..."}
+  },
+  "record_counts": {
+    "input": 0,
+    "retained": 0,
+    "rejected": 0
+  },
+  "invalid_records": [
+    {
+      "identifier": "...",
+      "reason": "..."
+    }
+  ],
+  "results": [
+    {
+      "identifier": "...",
+      "values": {"...": "..."},
+      "flags": ["..."]
+    }
+  ],
+  "limitations": ["Chemical heuristics are screening aids, not proof of efficacy, safety, or drug suitability."],
+  "review_required": true
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. If code is requested, verify the installed library API first and still return the JSON contract above, placing the code in a `"code"` string field.

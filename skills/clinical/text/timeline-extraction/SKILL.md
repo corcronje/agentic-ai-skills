@@ -25,7 +25,7 @@ Include relevant documented events such as symptom onset, visits, admissions, di
 
 ## Output
 
-Return only valid JSON with one top-level key, `timeline`. Each entry must have string fields `time` and `event`. Return an empty array when no clinical events are stated.
+Return only valid JSON with exactly one top-level key, `timeline`. Each entry must have string fields `time` and `event`. Use an empty array when no clinical events are stated.
 
 ```json
 {
@@ -37,3 +37,5 @@ Return only valid JSON with one top-level key, `timeline`. Each entry must have 
   ]
 }
 ```
+
+Do not include explanations, commentary, or text outside the JSON.

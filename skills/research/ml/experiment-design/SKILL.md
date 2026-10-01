@@ -24,4 +24,33 @@ Plan an experiment or audit a supplied one; do not imply that a model was traine
 
 ## Output
 
-Give the proposed task, split and leakage controls, baselines, metrics, uncertainty and subgroup plan, limitations and next validation step. Record software versions, seeds, split definitions and data snapshots; distinguish recommendations from observed results. Seek clinical, statistical, privacy and regulatory expertise as relevant rather than predicting clearance or deployment eligibility.
+Return only valid JSON with the keys shown below. Distinguish recommendations from observed results; do not imply a model was trained, tested, or approved.
+
+```json
+{
+  "task": {
+    "population": "...",
+    "prediction_unit": "...",
+    "index_time": "...",
+    "outcome_and_horizon": "..."
+  },
+  "split_strategy": "...",
+  "leakage_controls": ["..."],
+  "baselines": ["..."],
+  "metrics": ["..."],
+  "uncertainty_plan": "...",
+  "subgroup_plan": ["..."],
+  "provenance": {
+    "software_versions": {"...": "..."},
+    "seeds": "...",
+    "split_definitions": "...",
+    "data_snapshots": "..."
+  },
+  "observed_results": [],
+  "limitations": ["High internal performance is not evidence of clinical readiness."],
+  "next_validation_step": "...",
+  "review_required": ["clinical", "statistical", "privacy", "regulatory"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Seek the listed expertise rather than predicting clearance or deployment eligibility.

@@ -29,7 +29,7 @@ If an item does not clearly fit one of these types, omit it.
 
 ## Output
 
-Return only valid JSON with one top-level key, `entities`. Each array item must have string fields `text` and `type`. Return an empty array when no supported entities are present.
+Return only valid JSON with exactly one top-level key, `entities`. Each array item must have string fields `text` and `type`. Use an empty array when no supported entities are present.
 
 ```json
 {
@@ -41,3 +41,5 @@ Return only valid JSON with one top-level key, `entities`. Each array item must 
   ]
 }
 ```
+
+Do not include explanations, commentary, or text outside the JSON.

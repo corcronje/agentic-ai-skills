@@ -22,4 +22,38 @@ Collect intended use and claims, users and setting, functions, architecture, pat
 
 ## Output and limits
 
-Provide a dated source register, open classification questions, hazard-to-control-to-test matrix, evidence gaps, owners and proposed next actions. Use minimum necessary health information. Have regulatory, quality, cybersecurity and clinical experts review conclusions and submissions; never assert compliance, approval or completed testing without evidence.
+Return only valid JSON with the keys shown below. Use minimum necessary health information, cite dated sources, and never assert compliance, approval, or completed testing without evidence.
+
+```json
+{
+  "source_register": [
+    {
+      "source": "...",
+      "edition_or_date": "...",
+      "recognition_status": "..."
+    }
+  ],
+  "open_classification_questions": ["..."],
+  "hazard_control_test_matrix": [
+    {
+      "hazard": "...",
+      "risk_control": "...",
+      "verification": "...",
+      "status": "..."
+    }
+  ],
+  "evidence_gaps": ["..."],
+  "owners": [
+    {
+      "item": "...",
+      "owner": "..."
+    }
+  ],
+  "next_actions": ["..."],
+  "assumptions": ["..."],
+  "limitations": ["This plan is not a regulatory determination, classification, or authorization."],
+  "review_required": ["regulatory", "quality", "cybersecurity", "clinical"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. The experts listed in `review_required` must review conclusions and submissions.

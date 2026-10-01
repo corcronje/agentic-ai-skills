@@ -22,4 +22,29 @@ Design a defensible architecture, not a claim of clinical fitness or legal compl
 
 ## Output and limits
 
-Provide a component/data-flow proposal, reasons and alternatives, security gates, evaluation and rollout plan, assumptions and unresolved questions. Check current AWS documentation for service capabilities, limits and region availability before implementation. Clinical, security and regulatory specialists must review safety-critical use; never assert deployment, validation or approval without evidence.
+Return only valid JSON with the keys shown below. Populate real values; use empty arrays or `null` where nothing applies, and never invent service capabilities, evidence, or compliance status.
+
+```json
+{
+  "architecture": {
+    "components": ["..."],
+    "data_flows": ["..."]
+  },
+  "rationale": "...",
+  "alternatives": [
+    {
+      "option": "...",
+      "tradeoffs": "..."
+    }
+  ],
+  "security_gates": ["..."],
+  "evaluation_plan": "...",
+  "rollout_plan": "...",
+  "assumptions": ["..."],
+  "open_questions": ["..."],
+  "limitations": ["Verify current AWS documentation for service capabilities, limits, and region availability before implementation."],
+  "review_required": ["clinical", "security", "regulatory"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON. Never assert deployment, validation, or approval without evidence; specialists listed in `review_required` must review safety-critical use.

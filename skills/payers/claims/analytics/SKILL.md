@@ -22,4 +22,33 @@ Design analyses of claims and remittances without treating statistical flags as 
 
 ## Output
 
-State input coverage, reconciliation rules, analysis parameters, counts, limitations, and reviewable candidate records. When requested, provide code appropriate to the supplied schema and installed tools, with explicit validation and no invented data.
+Return only valid JSON with the structure below. Flagged records are reviewable candidates, not billing determinations or fraud findings. When code is requested, place it in `code` as a string appropriate to the supplied schema and installed tools, with explicit validation and no invented data; otherwise set it to `null`. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "input_coverage": {
+    "records_received": "...",
+    "records_parsed": "...",
+    "malformed_or_unsupported": "..."
+  },
+  "reconciliation_rules": ["..."],
+  "analysis_parameters": ["..."],
+  "counts": {
+    "candidates_flagged": "...",
+    "exact_matches": "...",
+    "near_matches": "..."
+  },
+  "candidate_records": [
+    {
+      "record_id": "...",
+      "flag_type": "...",
+      "rationale": "..."
+    }
+  ],
+  "limitations": ["..."],
+  "code": "...",
+  "review_required": true
+}
+```
+
+Statistical flags require qualified human review before any billing or compliance action.

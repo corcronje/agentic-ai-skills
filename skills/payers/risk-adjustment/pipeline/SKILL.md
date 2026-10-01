@@ -21,4 +21,55 @@ Obtain program and population, payment year, diagnosis collection period, segmen
 
 ## Verify and output
 
-Test exact mapping, unmapped codes, hierarchy suppression, interaction eligibility, missing coefficients, segment selection, timing and blends against official reference cases or independently reviewed fixtures. Report input cut, artifact versions/checksums, model and segment, components, adjustments, exclusions, failures and limitations; reconcile to official software where available. Provide code only for supplied schemas and never state a score was run, audited or payment-approved without evidence.
+Test exact mapping, unmapped codes, hierarchy suppression, interaction eligibility, missing coefficients, segment selection, timing and blends against official reference cases or independently reviewed fixtures; reconcile to official software where available.
+
+Return only valid JSON with the structure below. Report scores only when every required artifact resolved; a missing artifact, segment, or coefficient stops the affected score and is listed in `failures`, never defaulted to zero. Keep `raw_score`, `adjusted_score`, and `payment_projection` separate; set `payment_projection` to `null` without authoritative payment assumptions. Never state a score was run, audited, or payment-approved without evidence. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "model": {
+    "program": "...",
+    "version": "...",
+    "segment": "...",
+    "payment_year": "..."
+  },
+  "input_cut": "...",
+  "artifact_versions": [
+    {
+      "artifact": "...",
+      "version": "...",
+      "checksum": "..."
+    }
+  ],
+  "scores": [
+    {
+      "member_id": "...",
+      "components": [
+        {
+          "category": "...",
+          "coefficient": "...",
+          "provenance": "..."
+        }
+      ],
+      "raw_score": "...",
+      "adjusted_score": "...",
+      "payment_projection": null
+    }
+  ],
+  "adjustments_applied": ["..."],
+  "exclusions": ["..."],
+  "failures": ["..."],
+  "gap_screening_candidates": [
+    {
+      "member_id": "...",
+      "hypothesis": "...",
+      "evidence": "..."
+    }
+  ],
+  "reconciliation": "...",
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Gap-screening entries are hypotheses for clinician/coder review, never diagnoses or automatically submitted codes; use pseudonymous IDs throughout.

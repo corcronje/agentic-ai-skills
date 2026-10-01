@@ -23,4 +23,41 @@ Plan consent, access control, DICOM confidentiality, pixel annotations, reports,
 
 ## Output and limits
 
-Deliver a study plan with endpoint-to-measurement rationale, versioned protocols and datasets, QC, validation, assumptions, risks and open decisions. Report evidence sources and uncertainty; do not promise clinical benefit, regulatory acceptance or analysis results.
+Return only valid JSON with the top-level keys shown below. This skill delivers a design, not results: do not promise clinical benefit, regulatory acceptance or analysis results, and record all unvalidated assumptions explicitly.
+
+```json
+{
+  "study_plan": {
+    "question": "...",
+    "population": "...",
+    "endpoint": "...",
+    "measurement_rationale": "...",
+    "unit_of_analysis": "..."
+  },
+  "protocols_and_datasets": [
+    {
+      "item": "...",
+      "version": "..."
+    }
+  ],
+  "qc_plan": ["..."],
+  "validation_plan": {
+    "splits": "...",
+    "external_validation": "...",
+    "calibration_and_discrimination": "..."
+  },
+  "governance": {
+    "privacy_and_consent": "...",
+    "reader_and_adjudication_plan": "..."
+  },
+  "assumptions": ["..."],
+  "risks": ["..."],
+  "open_decisions": ["..."],
+  "evidence_sources": ["..."],
+  "uncertainty": "...",
+  "missing_information": ["..."],
+  "review_required": true
+}
+```
+
+Imaging, statistical and clinical expert review is required, particularly for a primary or surrogate endpoint. Do not include explanations, commentary, or text outside the JSON.

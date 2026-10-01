@@ -23,4 +23,26 @@ Use this skill to assess a proposed biomarker study, not to make a diagnosis or 
 
 ## Output
 
-Summarize the intended use, proposed design and metrics, major leakage or bias risks, missing inputs, and the next validation step. Label internal results as internal; do not claim independent or clinical validation without supporting evidence.
+Return only valid JSON with the keys shown below. Label internal results as internal; do not claim independent or clinical validation without supporting evidence.
+
+```json
+{
+  "intended_use": {
+    "population": "...",
+    "measurement": "...",
+    "time_of_use": "...",
+    "outcome": "...",
+    "claim_type": "..."
+  },
+  "proposed_design": "...",
+  "metrics": ["..."],
+  "leakage_and_bias_risks": ["..."],
+  "missing_inputs": ["..."],
+  "validation_status": "internal",
+  "next_validation_step": "...",
+  "limitations": ["Not for patient-specific diagnosis or treatment selection."],
+  "review_required": ["clinical", "laboratory", "statistical"]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

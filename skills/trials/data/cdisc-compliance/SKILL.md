@@ -21,4 +21,25 @@ Assess study data and metadata against the applicable, identified standards. Thi
 
 ## Output
 
-Provide a concise list of supported findings with evidence, applicable versions, impact, and open questions. State when compliance cannot be determined from the materials supplied. Escalate ambiguous mappings and regulatory decisions to the responsible specialists.
+Return only valid JSON with the top-level keys `status`, `findings`, `open_questions`, `escalations`, and `missing_inputs`. Set `status` to `"reviewed"` or `"cannot_determine"`; use `"cannot_determine"` and list the absent artifacts in `missing_inputs` when compliance cannot be determined from the materials supplied. Each entry in `findings` must contain string values for `finding`, `standard`, `version`, `evidence`, `impact`, and `resolution_status`. Use `escalations` for ambiguous mappings and regulatory decisions that must go to the responsible specialists, and empty arrays when nothing applies.
+
+```json
+{
+  "status": "reviewed",
+  "findings": [
+    {
+      "finding": "...",
+      "standard": "...",
+      "version": "...",
+      "evidence": "...",
+      "impact": "...",
+      "resolution_status": "..."
+    }
+  ],
+  "open_questions": ["..."],
+  "escalations": ["..."],
+  "missing_inputs": ["..."]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

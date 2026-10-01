@@ -21,4 +21,46 @@ Identify the program (such as Medicare Advantage, ACA or Medicaid), population, 
 
 ## Output and limits
 
-Provide a dated source register, program/model/period assumptions, evidence and gap methodology, review priorities, owners and unresolved risks. Protect identifiable information and minimize extracts. Do not claim a RADV result, regulatory compliance, submission or revenue impact without actual verified evidence and authorized human review.
+Return only valid JSON with the structure below. `review_candidates` are flags for independent clinical review, never automatic recapture or confirmed diagnoses. Do not claim a RADV result, regulatory compliance, submission, or revenue impact without actual verified evidence and authorized human review. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "assumptions": {
+    "program": "...",
+    "model_version": "...",
+    "payment_year": "...",
+    "collection_period": "...",
+    "segment": "...",
+    "data_cut": "..."
+  },
+  "source_register": [
+    {
+      "source": "...",
+      "version": "...",
+      "date": "..."
+    }
+  ],
+  "methodology": {
+    "evidence_rules": "...",
+    "gap_identification": "...",
+    "model_comparison": "..."
+  },
+  "review_candidates": [
+    {
+      "condition_category": "...",
+      "signal_source": "...",
+      "evidence": "...",
+      "status": "...",
+      "disposition": "..."
+    }
+  ],
+  "review_priorities": ["..."],
+  "owners": ["..."],
+  "unresolved_risks": ["..."],
+  "compliance_escalations": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Protect identifiable information and minimize extracts; a clinician determines whether a condition exists and a qualified coder determines supported coding.

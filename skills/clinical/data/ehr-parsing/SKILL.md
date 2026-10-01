@@ -21,4 +21,52 @@ Convert supplied HL7 v2 or FHIR data without losing source context or treating e
 
 ## Output and checks
 
-Provide schema/mapping, source-to-output lineage, parser/profile versions, counts, rejected or unsupported records and date/precision rules. Test repeats, escaped separators, missing segments, multiple resources, choice types, reference resolution and pagination. Report completeness and code-system checks using user-supplied thresholds and value-set versions; never claim parsing or validation was executed unless it was.
+Test repeats, escaped separators, missing segments, multiple resources, choice types, reference resolution and pagination before reporting results. Return only valid JSON with the top-level keys `status`, `parser`, `schema_mapping`, `records`, `lineage`, `counts`, `rejected_records`, `checks`, `missing_inputs`, and `limitations`. Set `status` to `"parsed"`, `"partial"`, or `"not_executed"`; never report `"parsed"` or a passing check unless parsing or validation actually ran. Use `records` for the structured extracts (objects whose fields follow the agreed destination schema, representing missing, malformed and unsupported values distinctly), `lineage` for source-to-output field tracing, `counts` for processed/rejected/incomplete totals, and `checks` for completeness and code-system results against user-supplied thresholds and value-set versions. Use empty arrays when nothing applies.
+
+```json
+{
+  "status": "parsed",
+  "parser": {
+    "library": "...",
+    "version": "...",
+    "standard": "...",
+    "profile": "..."
+  },
+  "schema_mapping": [
+    {
+      "source_field": "...",
+      "output_field": "...",
+      "rule": "..."
+    }
+  ],
+  "records": [{}],
+  "lineage": [
+    {
+      "output_field": "...",
+      "source": "..."
+    }
+  ],
+  "counts": {
+    "processed": 0,
+    "rejected": 0,
+    "incomplete_pages": 0
+  },
+  "rejected_records": [
+    {
+      "source": "...",
+      "reason": "..."
+    }
+  ],
+  "checks": [
+    {
+      "check": "...",
+      "result": "...",
+      "threshold": "..."
+    }
+  ],
+  "missing_inputs": ["..."],
+  "limitations": ["..."]
+}
+```
+
+Do not include explanations, commentary, or text outside the JSON.

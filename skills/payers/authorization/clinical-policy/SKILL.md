@@ -22,4 +22,37 @@ Obtain the payer, plan and benefit, jurisdiction, member coverage, service/drug 
 
 ## Output and limits
 
-Return the policy/version and evidence matrix, missing documents, candidate questions and next steps, citing supplied authoritative sources. Use minimum necessary information and secure handling. A qualified clinician and payer/appeals specialist must review clinical claims, exceptions, urgency and any submission; do not claim approval, denial or an appeal was filed.
+Return only valid JSON with the structure below. Populate `governing_policy` with the cited policy and effective version from supplied authoritative sources. Each `criteria_matrix` entry carries the exact citation, dated evidence, a `status` of `"supported"`, `"not supported"`, or `"missing or unclear"`, and the specific next information needed. Include `appeal` fields only when verified for the specific benefit and jurisdiction; use `"unknown"` otherwise. Set `determination` to `"unknown"` whenever authority or eligibility is missing, and never state approval, denial, or that an appeal was filed. Do not include explanations, commentary, or text outside the JSON.
+
+```json
+{
+  "determination": "...",
+  "governing_policy": {
+    "name": "...",
+    "version": "...",
+    "citation": "...",
+    "effective_date": "..."
+  },
+  "criteria_matrix": [
+    {
+      "criterion": "...",
+      "citation": "...",
+      "evidence": "...",
+      "status": "...",
+      "needed_information": "..."
+    }
+  ],
+  "missing_documents": ["..."],
+  "appeal": {
+    "route": "...",
+    "deadline_if_verified": "...",
+    "expedited_criteria": "..."
+  },
+  "candidate_questions": ["..."],
+  "next_steps": ["..."],
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Use minimum necessary information and secure handling; a qualified clinician and payer/appeals specialist must review clinical claims, exceptions, urgency, and any submission.

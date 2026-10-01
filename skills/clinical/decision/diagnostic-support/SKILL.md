@@ -30,12 +30,21 @@ Use the supplied clinical information to outline possible diagnostic explanation
 
 ## Output
 
-Use concise structured text:
+Return only valid JSON with the top-level keys `possible_diagnoses`, `status`, and `missing_information`. Each entry in `possible_diagnoses` must contain string values for `possibility`, `rationale`, and `uncertainty`, and an `evidence` array of strings quoting or closely paraphrasing the supporting input. Order entries only when the evidence supports a meaningful ranking. Set `status` to `"possibilities_identified"` or `"no_supported_possibility"`, and use an empty array for `possible_diagnoses` when no possibility is adequately supported.
 
-```text
-Possible diagnoses:
-1. [Possibility]
-   Rationale: [Evidence from the input; include uncertainty.]
+```json
+{
+  "possible_diagnoses": [
+    {
+      "possibility": "...",
+      "rationale": "...",
+      "evidence": ["..."],
+      "uncertainty": "..."
+    }
+  ],
+  "status": "possibilities_identified",
+  "missing_information": ["..."]
+}
 ```
 
-If no possibility is adequately supported, say so plainly. Do not include treatment recommendations or information invented to complete the response.
+Do not include treatment recommendations, invented information, or any text outside the JSON.

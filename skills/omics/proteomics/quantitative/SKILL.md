@@ -27,4 +27,55 @@ Use an assay-appropriate differential abundance model such as limma or DEqMS whe
 
 ## Output
 
-Report acquisition and randomization, QC exclusions, missingness, normalization, model and sensitivity results or plan, with software/configuration versions, reference database release, seeds and data provenance. Preserve access controls for human samples and involve a proteomics and statistical expert before biological or clinical claims; never imply analysis has run without evidence.
+Return only valid JSON with the top-level keys shown below. Fill `model_results` only with analyses actually run — never imply analysis has run without evidence; when only planning, keep it empty and describe the intended analysis in `model_plan`.
+
+```json
+{
+  "acquisition": {
+    "strategy": "...",
+    "specimen_and_groups": "...",
+    "replicates": "...",
+    "randomization": "..."
+  },
+  "qc_exclusions": [
+    {
+      "sample_or_run": "...",
+      "reason": "..."
+    }
+  ],
+  "missingness": {
+    "pattern_summary": "...",
+    "handling": "...",
+    "imputation_sensitivity": "..."
+  },
+  "normalization": {
+    "transformation": "...",
+    "method": "...",
+    "assumptions_checked": ["..."]
+  },
+  "model_plan": {
+    "method": "...",
+    "covariates": ["..."],
+    "contrasts": ["..."],
+    "multiple_testing": "..."
+  },
+  "model_results": [
+    {
+      "contrast": "...",
+      "effect_estimate": "...",
+      "interval": "...",
+      "adjusted_p_value": "..."
+    }
+  ],
+  "provenance": {
+    "software_versions": ["..."],
+    "search_database_release": "...",
+    "seeds": ["..."]
+  },
+  "execution_status": "...",
+  "limitations": ["..."],
+  "review_required": true
+}
+```
+
+Preserve access controls for human samples and involve a proteomics and statistical expert before biological or clinical claims. Do not include explanations, commentary, or text outside the JSON.

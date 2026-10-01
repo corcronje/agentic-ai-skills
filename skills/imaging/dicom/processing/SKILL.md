@@ -21,4 +21,45 @@ description: Organizes, de-identifies, and converts DICOM imaging objects to ana
 
 ## Output and limits
 
-Return the object inventory, proposed or executed steps, versioned settings, output mapping, QC findings, failures and residual privacy risks; distinguish planned from completed work. Privacy or release approval requires a qualified human and institutional policy; do not claim regulatory compliance or diagnostic validity.
+Return only valid JSON with the top-level keys shown below. Distinguish planned from completed work via each step's `status` and the overall `execution_status`; report `qc_findings` and `output_mapping` only for work actually performed.
+
+```json
+{
+  "inventory": [
+    {
+      "study": "...",
+      "series": "...",
+      "sop_class": "...",
+      "instance_count": "...",
+      "notes": "..."
+    }
+  ],
+  "steps": [
+    {
+      "step": "...",
+      "status": "planned",
+      "details": "..."
+    }
+  ],
+  "settings": {
+    "deidentification_profile": "...",
+    "converter": "...",
+    "versions": ["..."],
+    "bids_version": "..."
+  },
+  "output_mapping": [
+    {
+      "source": "...",
+      "output": "..."
+    }
+  ],
+  "qc_findings": ["..."],
+  "failures": ["..."],
+  "residual_privacy_risks": ["..."],
+  "execution_status": "...",
+  "missing_inputs": ["..."],
+  "review_required": true
+}
+```
+
+Privacy or release approval requires a qualified human and institutional policy; do not claim regulatory compliance or diagnostic validity. Do not include explanations, commentary, or text outside the JSON.
